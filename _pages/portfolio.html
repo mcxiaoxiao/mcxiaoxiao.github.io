@@ -7,8 +7,16 @@ author_profile: true
 
 {% include base_path %}
 
+<h2 class="archive__subtitle">Selected Work | 作品</h2>
 
-{% for post in site.portfolio %}
+{% assign projects = site.portfolio | where: "group", "project" | sort: "order" %}
+{% for post in projects %}
   {% include archive-single.html %}
 {% endfor %}
 
+<h2 class="archive__subtitle">Photo Albums | 相册</h2>
+
+{% assign albums = site.portfolio | where: "group", "album" | sort: "order" %}
+{% for post in albums %}
+  {% include archive-single.html %}
+{% endfor %}
